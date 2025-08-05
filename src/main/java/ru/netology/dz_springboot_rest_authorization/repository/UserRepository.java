@@ -1,9 +1,11 @@
 package ru.netology.dz_springboot_rest_authorization.repository;
 
+import org.springframework.stereotype.Repository;
 import ru.netology.dz_springboot_rest_authorization.model.Authorities;
 
 import java.util.*;
 
+@Repository
 public class UserRepository {
 
     // Симуляция хранения данных о пользователях и их полномочиях

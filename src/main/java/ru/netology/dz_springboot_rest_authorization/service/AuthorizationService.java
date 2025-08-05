@@ -1,5 +1,6 @@
 package ru.netology.dz_springboot_rest_authorization.service;
 
+import org.springframework.stereotype.Service;
 import ru.netology.dz_springboot_rest_authorization.exceptions.InvalidCredentials;
 import ru.netology.dz_springboot_rest_authorization.exceptions.UnauthorizedUser;
 import ru.netology.dz_springboot_rest_authorization.model.Authorities;
@@ -7,8 +8,14 @@ import ru.netology.dz_springboot_rest_authorization.repository.UserRepository;
 
 import java.util.List;
 
+@Service
 public class AuthorizationService {
-    UserRepository userRepository;
+    private final UserRepository userRepository;
+
+    // Конструктор с параметрами для автоматической инжекции репозитория
+    public AuthorizationService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     public List<Authorities> getAuthorities(String user, String password) {
         // Если хотя бы одно значение пустое, выбрасывается исключение типа InvalidCredentials
