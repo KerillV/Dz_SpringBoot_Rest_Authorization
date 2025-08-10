@@ -1,0 +1,8 @@
+version: "1"
+
+services:
+  myapp:
+    build: ./           # строим образ из текущего каталога
+    container_name: myapp_container  # именуем контейнер
+    ports:
+      - 8080:8080
